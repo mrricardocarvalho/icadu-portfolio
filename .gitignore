@@ -34,3 +34,8 @@ Desktop.ini
 # Additional environment variables
 .env.local
 .env.development
+
+# My documentation
+.docs
+.alpackages
+.snapshots
