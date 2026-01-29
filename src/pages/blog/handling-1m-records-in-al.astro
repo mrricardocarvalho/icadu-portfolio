@@ -1,0 +1,131 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Handling 1M Records in AL";
+const date = "2026-01-28";
+const tag = "PERFORMANCE";
+---
+
+<Layout title={title}>
+  <!-- Main Container -->
+  <div class="min-h-screen bg-[#0F0F11] text-[#F2F2F2] font-mono selection:bg-[#FF4D00] selection:text-black">
+    
+    <!-- Top Navigation -->
+    <nav class="border-b border-white/10 p-6 flex justify-between items-center bg-[#0F0F11]/80 backdrop-blur-md sticky top-0 z-50">
+      <a href="/" class="group flex items-center gap-2 text-xs text-[#888890] hover:text-[#FF4D00] transition-colors">
+        <span class="group-hover:-translate-x-1 transition-transform">←</span>
+        RETURN TO DASHBOARD
+      </a>
+      <span class="text-xs text-[#FF4D00] border border-[#FF4D00]/30 px-2 py-1 rounded">
+        SYS.LOG // {tag}
+      </span>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="max-w-4xl mx-auto px-6 pt-20 pb-12 border-b border-white/5">
+      <div class="flex items-center gap-4 text-sm text-[#888890] mb-6">
+        <span>{date}</span>
+        <span class="w-1 h-1 bg-[#FF4D00] rounded-full"></span>
+        <span>READ_TIME: 4 MIN</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-6xl font-black uppercase leading-tight mb-8">
+        {title}
+      </h1>
+      <p class="text-xl text-[#888890] max-w-2xl leading-relaxed">
+        When the standard `FindSet()` loop fails. Strategies for processing high-volume transactional data without killing the SQL server.
+      </p>
+    </header>
+
+    <!-- Article Content -->
+    <article class="max-w-3xl mx-auto px-6 py-16 space-y-12">
+      
+      <!-- Section 1 -->
+      <section class="space-y-4">
+        <h2 class="text-[#FF4D00] text-xl font-bold uppercase tracking-wider flex items-center gap-2">
+          <span class="text-sm opacity-50">01 //</span> The Bottleneck
+        </h2>
+        <p class="text-[#e0e0e0] leading-7">
+          Standard Business Central iteration patterns work fine for 10k records. They fail at 1M. The primary culprit isn't usually AL execution speed—it's <strong class="text-white">Data Transport Protocol (DTP)</strong> latency and SQL locking.
+        </p>
+        <p class="text-[#888890] leading-7">
+          When you pull `Item Ledger Entries` without filtering columns, you are dragging 150+ fields across the wire. 
+        </p>
+      </section>
+
+      <!-- Code Block -->
+      <div class="bg-[#1A1A1E] border border-white/10 rounded-lg p-6 relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#FF4D00] to-transparent opacity-50"></div>
+        <div class="flex justify-between text-xs text-[#888890] mb-4 font-mono">
+          <span>BAD_PRACTICE.AL</span>
+          <span>SLOW</span>
+        </div>
+        <pre class="overflow-x-auto"><code class="text-sm">
+<span class="text-[#FF4D00]">if</span> ItemLedgerEntry.<span class="text-blue-400">FindSet</span>() <span class="text-[#FF4D00]">then</span>
+<span class="text-[#FF4D00]">repeat</span>
+    <span class="text-gray-500">// This pulls ALL columns. </span>
+    <span class="text-gray-500">// At 1M records, this is ~5GB of data transfer.</span>
+    TotalQty += ItemLedgerEntry.Quantity;
+<span class="text-[#FF4D00]">until</span> ItemLedgerEntry.<span class="text-blue-400">Next</span>() = 0;
+        </code></pre>
+      </div>
+
+      <!-- Section 2 -->
+      <section class="space-y-4">
+        <h2 class="text-[#FF4D00] text-xl font-bold uppercase tracking-wider flex items-center gap-2">
+          <span class="text-sm opacity-50">02 //</span> The Fix: Partial Records
+        </h2>
+        <p class="text-[#e0e0e0] leading-7">
+          The `SetLoadFields` method is non-negotiable for large datasets. It forces SQL to select <em>only</em> the columns you explicitly request.
+        </p>
+      </section>
+
+       <!-- Code Block 2 -->
+       <div class="bg-[#1A1A1E] border border-white/10 rounded-lg p-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#4ADE80] to-transparent opacity-50"></div>
+        <div class="flex justify-between text-xs text-[#888890] mb-4 font-mono">
+          <span>OPTIMIZED_LOGIC.AL</span>
+          <span class="text-[#4ADE80]">FAST</span>
+        </div>
+        <pre class="overflow-x-auto"><code class="text-sm">
+<span class="text-[#FF4D00]">var</span>
+    ItemLedger: Record "Item Ledger Entry";
+<span class="text-[#FF4D00]">begin</span>
+    <span class="text-gray-500">// Only fetch the Quantity field</span>
+    ItemLedger.<span class="text-blue-400">SetLoadFields</span>(Quantity);
+    
+    <span class="text-[#FF4D00]">if</span> ItemLedger.<span class="text-blue-400">FindSet</span>() <span class="text-[#FF4D00]">then</span>
+    <span class="text-[#FF4D00]">repeat</span>
+        TotalQty += ItemLedger.Quantity;
+    <span class="text-[#FF4D00]">until</span> ItemLedger.<span class="text-blue-400">Next</span>() = 0;
+<span class="text-[#FF4D00]">end</span>;
+        </code></pre>
+      </div>
+
+      <!-- Section 3 -->
+      <section class="space-y-4">
+        <h2 class="text-[#FF4D00] text-xl font-bold uppercase tracking-wider flex items-center gap-2">
+          <span class="text-sm opacity-50">03 //</span> Query Objects vs Records
+        </h2>
+        <p class="text-[#e0e0e0] leading-7">
+          Even with partial records, the AL iterator overhead exists. For pure read-only aggregation, <strong class="text-white">Query Objects</strong> are 10-50x faster. They map directly to a single T-SQL statement, bypassing the expensive AL-to-SQL translation layer for every row.
+        </p>
+        <ul class="list-disc pl-4 space-y-2 text-[#888890] marker:text-[#FF4D00]">
+            <li>Use <strong>Records</strong> when you need to Write/Modify.</li>
+            <li>Use <strong>Queries</strong> when you need to Read/Sum/Average.</li>
+        </ul>
+      </section>
+
+      <!-- Footer / Contact -->
+      <div class="mt-20 pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div>
+            <h3 class="font-display text-2xl font-bold text-white">Need Performance Tuning?</h3>
+            <p class="text-[#888890] text-sm mt-2">I audit slow BC environments.</p>
+        </div>
+        <a href="mailto:ricardo.sampaio@gmail.com" class="bg-[#F2F2F2] text-black px-8 py-4 font-bold hover:bg-[#FF4D00] transition-colors">
+            INITIATE AUDIT →
+        </a>
+      </div>
+
+    </article>
+  </div>
+</Layout>

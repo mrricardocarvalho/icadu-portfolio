@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const title = "Stop Writing CASE Statements. Use Interfaces.";
+const date = "2026-02-02";
+const tag = "ARCHITECTURE";
+---
+
+<Layout title={title}>
+  <div class="min-h-screen bg-[#0F0F11] text-[#F2F2F2] font-mono selection:bg-[#FF4D00] selection:text-black">
+    <nav class="border-b border-white/10 p-6 flex justify-between items-center bg-[#0F0F11]/80 backdrop-blur-md sticky top-0 z-50">
+      <a href="/blog" class="group flex items-center gap-2 text-xs text-[#888890] hover:text-[#FF4D00] transition-colors"><span class="group-hover:-translate-x-1 transition-transform">←</span> RETURN TO LOGS</a>
+      <span class="text-xs text-[#FF4D00] border border-[#FF4D00]/30 px-2 py-1 rounded">SYS.LOG // {tag}</span>
+    </nav>
+
+    <header class="max-w-4xl mx-auto px-6 pt-20 pb-12 border-b border-white/5">
+      <h1 class="font-display text-4xl md:text-6xl font-black uppercase leading-tight mb-8">{title}</h1>
+      <p class="text-xl text-[#888890] max-w-2xl leading-relaxed">I recently inherited a Codeunit called "Pricing Management." It was 8,000 lines long. It had a `CASE` statement that spanned three continents.</p>
+    </header>
+
+    <article class="max-w-3xl mx-auto px-6 py-16 space-y-12 leading-relaxed">
+      <p>Every time the client added a new customer type—"VIP", "Wholesale", "Black Friday"—the previous developer added another `ELSE IF` block. The cyclomatic complexity was off the charts. Testing one change required testing the entire system.</p>
+
+      <h2 class="text-[#FF4D00] text-xl font-bold uppercase mt-12 mb-4">The Polymorphic Solution</h2>
+      <p>AL Interfaces are not just syntax sugar; they are sanity savers. We defined an interface `IPricingStrategy`. Then, we created separate Codeunits for each logic: `PriceVIP`, `PriceWholesale`, `PriceRetail`.</p>
+
+      <div class="bg-[#1A1A1E] border border-white/10 rounded-lg p-6 font-mono text-sm relative">
+        <div class="text-xs text-[#888890] mb-4">CleanArchitecture.al</div>
+        <pre><code class="language-al"><span class="text-[#FF4D00]">interface</span> "IPricingStrategy"
+<span class="text-[#FF4D00]">procedure</span> CalculatePrice(Item: Record Item): Decimal;
+
+<span class="text-gray-500">// Now the consuming code doesn't care WHAT the customer is.</span>
+PricingStrategy := EnumValue; 
+Price := PricingStrategy.CalculatePrice(Item);</code></pre>
+      </div>
+
+      <p>Now, when the sales team invents a "Super Secret Summer Sale," we don't touch the core logic. We just create a new Codeunit that implements the interface. The risk of breaking existing pricing drops to zero.</p>
+      
+      <p>This approach pairs perfectly with external integrations. Speaking of which, read about how I use <a href="/blog/azure-functions-middleware" class="text-[#FF4D00] underline decoration-dotted hover:text-white">Azure Functions as Middleware</a> to keep my AL code clean.</p>
+    </article>
+  </div>
+</Layout>

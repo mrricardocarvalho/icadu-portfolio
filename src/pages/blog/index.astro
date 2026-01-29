@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Posts discovered in src/pages/blog — keep this list in sync with files in that folder.
+const posts = [
+  {
+    title: "Handling 1M Records in AL",
+    slug: "handling-1m-records-in-al",
+    tag: "PERFORMANCE",
+    date: "2026-01-28",
+    desc: "Strategies for processing high-volume datasets without locking SQL."
+  },
+  {
+    title: "Azure Functions Middleware",
+    slug: "azure-functions-middleware",
+    tag: "INTEGRATION",
+    date: "2026-01-15",
+    desc: "Building resilient middleware for serverless communication and retries."
+  },
+  {
+    title: "Anatomy of a Deadlock",
+    slug: "anatomy-of-a-deadlock",
+    tag: "DATABASE",
+    date: "2025-12-20",
+    desc: "A step-by-step breakdown of how deadlocks occur and how to prevent them."
+  },
+  {
+    title: "Refactoring the Unrefactorable",
+    slug: "refactoring-the-unrefactorable",
+    tag: "REFACTORING",
+    date: "2025-11-10",
+    desc: "Techniques to modernize legacy systems without introducing risk."
+  },
+  {
+    title: "Interfaces Over Enums",
+    slug: "interfaces-over-enums",
+    tag: "PATTERNS",
+    date: "2025-10-05",
+    desc: "Why interfaces provide safer extensibility than enums in complex domains."
+  }
+];
+---
+
+<Layout title="Transmission Log">
+  <div class="min-h-screen bg-[#0F0F11] text-[#F2F2F2] font-mono">
+    
+    <!-- Navigation / Breadcrumb -->
+    <nav class="p-6 border-b border-white/10 flex justify-between items-center sticky top-0 bg-[#0F0F11]/90 backdrop-blur z-50">
+        <a href="/" class="text-xs text-[#888890] hover:text-[#FF4D00] transition-colors flex items-center gap-2">
+            <span>←</span> RETURN TO ROOT
+        </a>
+        <span class="text-xs text-[#FF4D00]">DIR: /VAR/LOGS/BLOG</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="p-6 md:p-12 border-b border-white/10">
+        <h1 class="font-display text-4xl md:text-6xl font-bold uppercase mb-4">
+            System Logs
+        </h1>
+        <p class="text-[#888890] max-w-xl">
+            Technical documentation, architectural decisions, and performance research notes.
+        </p>
+    </header>
+
+    <!-- The List -->
+    <main class="max-w-screen-2xl mx-auto">
+        {posts.map((post, index) => (
+            <a href={`/blog/${post.slug}`} class="group block border-b border-white/10 hover:bg-[#1A1A1E] transition-all duration-300">
+                <div class="flex flex-col md:flex-row md:items-center justify-between p-6 md:p-8 gap-4">
+                    
+                    <!-- Left: Index & Title -->
+                    <div class="flex items-start md:items-center gap-6">
+                        <span class="text-xs text-[#888890] font-mono mt-1 md:mt-0">
+                            {(index + 1).toString().padStart(2, '0')}
+                        </span>
+                        <div>
+                            <h2 class="text-xl md:text-2xl font-bold group-hover:text-[#FF4D00] transition-colors font-display uppercase">
+                                {post.title}
+                            </h2>
+                            <p class="text-sm text-[#888890] mt-2 md:hidden">
+                                {post.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Metadata -->
+                    <div class="flex items-center gap-4 md:gap-12 text-xs font-mono">
+                        <span class="px-2 py-1 border border-white/10 rounded text-[#888890] group-hover:border-[#FF4D00] group-hover:text-[#FF4D00] transition-colors">
+                            {post.tag}
+                        </span>
+                        <span class="text-[#888890]">
+                            {post.date}
+                        </span>
+                        <span class="hidden md:block opacity-0 group-hover:opacity-100 text-[#FF4D00] transition-opacity">
+                            READ_FILE ->
+                        </span>
+                    </div>
+
+                </div>
+            </a>
+        ))}
+    </main>
+
+  </div>
+</Layout>

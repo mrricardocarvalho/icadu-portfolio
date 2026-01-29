@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const title = "Azure Functions as Your Janitor";
+const date = "2026-02-10";
+const tag = "INTEGRATION";
+---
+
+<Layout title={title}>
+  <div class="min-h-screen bg-[#0F0F11] text-[#F2F2F2] font-mono selection:bg-[#FF4D00] selection:text-black">
+    <nav class="border-b border-white/10 p-6 flex justify-between items-center bg-[#0F0F11]/80 backdrop-blur-md sticky top-0 z-50">
+      <a href="/blog" class="group flex items-center gap-2 text-xs text-[#888890] hover:text-[#FF4D00] transition-colors"><span class="group-hover:-translate-x-1 transition-transform">←</span> RETURN TO LOGS</a>
+      <span class="text-xs text-[#FF4D00] border border-[#FF4D00]/30 px-2 py-1 rounded">SYS.LOG // {tag}</span>
+    </nav>
+
+    <header class="max-w-4xl mx-auto px-6 pt-20 pb-12 border-b border-white/5">
+      <h1 class="font-display text-4xl md:text-6xl font-black uppercase leading-tight mb-8">{title}</h1>
+      <p class="text-xl text-[#888890] max-w-2xl leading-relaxed">AL is a great language for finance. It is a terrible language for parsing complex nested JSON from a Shopify API.</p>
+    </header>
+
+    <article class="max-w-3xl mx-auto px-6 py-16 space-y-12 leading-relaxed">
+      <p>I see developers trying to write extensive JSON parsing logic inside Business Central. They create text buffers, they struggle with UTF-8 encoding, and they hit execution time limits. Stop doing this.</p>
+
+      <h2 class="text-[#FF4D00] text-xl font-bold uppercase mt-12 mb-4">The Middleware Pattern</h2>
+      <p>My rule is simple: <strong>Business Central should only receive data that is ready to be posted.</strong></p>
+      <p>I use Azure Functions (usually C# or Node.js) as the "Janitor." It accepts the messy webhook from Shopify, cleans it, maps the SKUs, validates the addresses against a map service, and <em>then</em> pushes a clean, flat JSON object into a custom BC API.</p>
+
+      <div class="bg-[#1A1A1E] border border-white/10 rounded-lg p-6 font-mono text-sm relative">
+        <ul class="list-disc pl-4 space-y-2 text-[#888890] marker:text-[#FF4D00]">
+            <li><strong>BC Responsibility:</strong> Validate financial posting, apply tax logic, post ledger entries.</li>
+            <li><strong>Azure Responsibility:</strong> String manipulation, image resizing, heavy data transformation.</li>
+        </ul>
+      </div>
+
+      <p>By keeping the noise out of your ERP, you protect the transaction speed. This is part of the "Clean Core" philosophy I touched on in my <a href="/blog/interfaces-over-enums" class="text-[#FF4D00] underline decoration-dotted hover:text-white">Interfaces over Enums</a> post.</p>
+
+      <div class="bg-[#1A1A1E] p-8 border-l-4 border-[#FF4D00] mt-12">
+        <h3 class="font-bold text-white mb-2">Connecting Systems?</h3>
+        <p class="text-sm text-[#888890] mb-4">I build middleware that scales. Let's talk architecture.</p>
+        <a href="mailto:hire@architect.dev" class="inline-block bg-[#FF4D00] text-black font-bold px-6 py-3 hover:bg-white transition-colors">DISCUSS INTEGRATION →</a>
+      </div>
+    </article>
+  </div>
+</Layout>

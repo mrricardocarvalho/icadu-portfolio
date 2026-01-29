@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const title = "Anatomy of a Deadlock: How We Saved Black Friday";
+const date = "2026-01-20";
+const tag = "DIAGNOSTICS";
+---
+
+<Layout title={title}>
+  <div class="min-h-screen bg-[#0F0F11] text-[#F2F2F2] font-mono selection:bg-[#FF4D00] selection:text-black">
+    <nav class="border-b border-white/10 p-6 flex justify-between items-center bg-[#0F0F11]/80 backdrop-blur-md sticky top-0 z-50">
+      <a href="/blog" class="group flex items-center gap-2 text-xs text-[#888890] hover:text-[#FF4D00] transition-colors"><span class="group-hover:-translate-x-1 transition-transform">←</span> RETURN TO LOGS</a>
+      <span class="text-xs text-[#FF4D00] border border-[#FF4D00]/30 px-2 py-1 rounded">SYS.LOG // {tag}</span>
+    </nav>
+
+    <header class="max-w-4xl mx-auto px-6 pt-20 pb-12 border-b border-white/5">
+      <h1 class="font-display text-4xl md:text-6xl font-black uppercase leading-tight mb-8">{title}</h1>
+      <p class="text-xl text-[#888890] max-w-2xl leading-relaxed">It was 2 PM on a Tuesday. The warehouse scanners stopped beeping. The SQL Server CPU was at 100%. And the client was screaming.</p>
+    </header>
+
+    <article class="max-w-3xl mx-auto px-6 py-16 space-y-12 leading-relaxed">
+      <p>The culprit wasn't bad code. It was <em>safe</em> code. The developers were so afraid of race conditions that they wrapped everything in `LockTable`. But when you lock the `Item Ledger Entry` table during a high-volume picking wave, you aren't ensuring data integrity. You are ensuring a heart attack.</p>
+
+      <h2 class="text-[#FF4D00] text-xl font-bold uppercase mt-12 mb-4">The Analysis</h2>
+      <p>Using Telemetry (KQL), we traced the blocking chain. A custom "Inventory Reservation" extension was locking the table at the <em>start</em> of a complex validation routine, rather than at the moment of the write.</p>
+
+      <div class="bg-[#1A1A1E] border border-white/10 rounded-lg p-6 font-mono text-sm relative">
+        <div class="text-xs text-[#888890] mb-4">LegacyCode.al</div>
+        <pre><code class="language-al"><span class="text-[#FF4D00]">if</span> ItemLedger.FindSet(true) <span class="text-[#FF4D00]">then</span> <span class="text-gray-500">// <--- The fatal mistake. Locking too early.</span>
+<span class="text-[#FF4D00]">repeat</span>
+    <span class="text-gray-500">// 500 lines of complex math and HTTP calls happen here.</span>
+    <span class="text-gray-500">// Meanwhile, no one else can ship anything.</span>
+<span class="text-[#FF4D00]">until</span> ItemLedger.Next() = 0;</code></pre>
+      </div>
+
+      <h2 class="text-[#FF4D00] text-xl font-bold uppercase mt-12 mb-4">The Fix</h2>
+      <p>We refactored to use <strong>Optimistic Concurrency</strong>. We calculate everything first. We only lock the table for the millisecond required to write the data. If the data changed while we were calculating? We catch the error and retry.</p>
+      
+      <p>If you are struggling with similar locking issues, check out my guide on <a href="/blog/handling-1m-records-in-al" class="text-[#FF4D00] underline decoration-dotted hover:text-white">Processing High Volume Data</a> where I discuss avoiding `FindSet` entirely.</p>
+
+      <div class="bg-[#1A1A1E] p-8 border-l-4 border-[#FF4D00] mt-12">
+        <h3 class="font-bold text-white mb-2">Is your SQL Server choking?</h3>
+        <p class="text-sm text-[#888890] mb-4">Don't buy more hardware. Fix the logic.</p>
+        <a href="mailto:hire@architect.dev" class="inline-block bg-[#FF4D00] text-black font-bold px-6 py-3 hover:bg-white transition-colors">INITIATE PERFORMANCE AUDIT →</a>
+      </div>
+    </article>
+  </div>
+</Layout>

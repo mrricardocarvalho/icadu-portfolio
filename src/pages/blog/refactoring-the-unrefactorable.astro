@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const title = "Refactoring the Un-Refactorable";
+const date = "2026-02-15";
+const tag = "REFACTORING";
+---
+
+<Layout title={title}>
+  <div class="min-h-screen bg-[#0F0F11] text-[#F2F2F2] font-mono selection:bg-[#FF4D00] selection:text-black">
+    <nav class="border-b border-white/10 p-6 flex justify-between items-center bg-[#0F0F11]/80 backdrop-blur-md sticky top-0 z-50">
+      <a href="/blog" class="group flex items-center gap-2 text-xs text-[#888890] hover:text-[#FF4D00] transition-colors"><span class="group-hover:-translate-x-1 transition-transform">←</span> RETURN TO LOGS</a>
+      <span class="text-xs text-[#FF4D00] border border-[#FF4D00]/30 px-2 py-1 rounded">SYS.LOG // {tag}</span>
+    </nav>
+
+    <header class="max-w-4xl mx-auto px-6 pt-20 pb-12 border-b border-white/5">
+      <h1 class="font-display text-4xl md:text-6xl font-black uppercase leading-tight mb-8">{title}</h1>
+      <p class="text-xl text-[#888890] max-w-2xl leading-relaxed">The table had 400 custom fields. The `Sales - Post` codeunit had been modified directly in C/AL and poorly converted to AL. It was a ticking time bomb.</p>
+    </header>
+
+    <article class="max-w-3xl mx-auto px-6 py-16 space-y-12 leading-relaxed">
+      <p>Refactoring legacy systems isn't about style; it's about survival. Microsoft pushes updates monthly. If your extension depends on deprecated logic, your ERP stops working.</p>
+
+      <h2 class="text-[#FF4D00] text-xl font-bold uppercase mt-12 mb-4">The Strangulation Pattern</h2>
+      <p>We didn't rewrite the whole thing at once. That's suicide. We used the "Strangler Fig" pattern. We identified one module—Freight Calculation—and marked the old fields as `ObsoleteState = Pending`.</p>
+      
+      <p>We built a new, clean module using events (`OnAfterPostSalesLine`). We ran both systems in parallel for a month, logging the differences. Once the new logic matched the old logic 100%, we switched the toggle.</p>
+
+      <div class="bg-[#1A1A1E] border border-white/10 rounded-lg p-6 font-mono text-sm relative">
+         <p class="text-[#888890] mb-2">// The key is observability.</p>
+         <p>If you refactor without Telemetry, you are just guessing. We used Application Insights to monitor the performance impact of our new events versus the old spaghetti code.</p>
+      </div>
+
+      <p>It took 6 months to clean the core. But now, upgrades take 2 hours instead of 2 weeks.</p>
+    </article>
+  </div>
+</Layout>
