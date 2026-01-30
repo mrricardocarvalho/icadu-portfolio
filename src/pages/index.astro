@@ -23,8 +23,10 @@ import BentoItem from '../components/BentoItem.astro';
       </p>
     </BentoItem>
 
-    <!-- 2. Status Module (Fixed: Balanced with Hero at Span 2) -->
-    <BentoItem class="col-span-1 row-span-1 md:col-span-4 md:row-span-2 p-8 h-full flex flex-col justify-center items-center gap-8">
+<!-- 2. Status Module -->
+    <!-- Added: hover:border-[#FF4D00] hover:bg-[#FF4D00]/5 transition-all duration-300 -->
+    <BentoItem class="col-span-1 row-span-1 md:col-span-4 md:row-span-2 p-8 h-full flex flex-col justify-center items-center gap-8 hover:border-[#FF4D00] hover:bg-[#FF4D00]/5 transition-all duration-300 group/status">
+      
       <!-- Row 1: Status -->
       <div class="flex items-center gap-4 font-mono text-sm text-green-400">
         <div class="blink w-2 h-2 bg-green-400 rounded-full shadow-[0_0_10px_#4ade80] animate-pulse"></div>
@@ -34,17 +36,17 @@ import BentoItem from '../components/BentoItem.astro';
       <!-- Row 2: Icons + CV + View -->
       <div class="flex items-center gap-6">
         <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" class="text-[#888890] hover:text-[#FF4D00] hover:scale-110 transition-all duration-300">
-            <svg fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 21.227.792 22 1.771 22h20.451C23.2 22 24 21.227 24 20.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+        <a href="https://linkedin.com/in/ricardo-carvalho-bc" target="_blank" class="text-[#888890] hover:text-[#FF4D00] hover:scale-110 transition-all duration-300">
+            <svg fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 21.227.792 22 1.771 22h20.451C23.2 22 24 21.227 24 20.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
         </a>
 
         <!-- GitHub -->
-        <a href="https://github.com/YOUR_USERNAME" target="_blank" class="text-[#888890] hover:text-[#FF4D00] hover:scale-110 transition-all duration-300">
+        <a href="https://github.com/mrricardocarvalho" target="_blank" class="text-[#888890] hover:text-[#FF4D00] hover:scale-110 transition-all duration-300">
             <svg fill="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.69-3.795-1.455-3.795-1.455-.54-1.38-1.335-1.755-1.335-1.755-1.095-.75.09-.735.09-.735 1.2.09 1.83 1.245 1.83 1.245 1.065 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405 1.02 0 2.04.135 3 .405 2.295-1.545 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.285 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
 
         <!-- Divider -->
-        <div class="w-px h-6 bg-[#888890]/30"></div>
+        <div class="w-px h-6 bg-[#888890]/30 group-hover/status:bg-[#FF4D00]/50 transition-colors"></div>
 
         <!-- Live View Button -->
         <a href="/cv" target="_blank" title="View Web CV" class="text-[#888890] hover:text-[#FF4D00] hover:scale-110 transition-all duration-300">
@@ -63,30 +65,41 @@ import BentoItem from '../components/BentoItem.astro';
         </a>
       </div>
 
-      <!-- Row 3: Time -->
-      <p class="text-xs text-[#888890] font-mono">
-        UTC: <span id="clock">00:00:00</span>
-      </p>
+        <!-- Row 3: Time -->
+        <p class="text-xs text-[#888890] font-mono group-hover/status:text-[#FF4D00] transition-colors">
+            <!-- The label -->
+            SERVER TIME: <span id="clock" class="text-[#F2F2F2]">00:00:00</span> <span class="text-[#FF4D00]">UTC</span>
+        </p>
     </BentoItem>
 
-    <!-- 3. Stats Module (Fixed: Now a Full-Width Data Strip) -->
+    <!-- 3. Stats Module (Interactive Cells) -->
     <BentoItem class="col-span-1 md:col-span-12 md:row-span-1 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 !p-0 border border-white/10">
-        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-white/5 transition-colors">
-            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2]">20+</span>
-            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2">Years Experience</span>
+        
+        <!-- Cell 1 -->
+        <!-- Changed hover:bg-white/5 to hover:bg-[#FF4D00]/10 and text colors -->
+        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-[#FF4D00]/10 transition-colors group">
+            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2] group-hover:text-[#FF4D00] transition-colors">20+</span>
+            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2 group-hover:text-white transition-colors">Years Experience</span>
         </div>
-        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-white/5 transition-colors">
-            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2]">100%</span>
-            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2">Compliance Rate</span>
+
+        <!-- Cell 2 -->
+        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-[#FF4D00]/10 transition-colors group">
+            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2] group-hover:text-[#FF4D00] transition-colors">100%</span>
+            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2 group-hover:text-white transition-colors">Compliance Rate</span>
         </div>
-        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-white/5 transition-colors">
-            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2]">Tier-3</span>
-            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2">Escalation Expert</span>
+
+        <!-- Cell 3 -->
+        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-[#FF4D00]/10 transition-colors group">
+            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2] group-hover:text-[#FF4D00] transition-colors">Tier-3</span>
+            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2 group-hover:text-white transition-colors">Escalation Expert</span>
         </div>
-        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-white/5 transition-colors">
-            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2]">24/7</span>
-            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2">System Uptime</span>
+
+        <!-- Cell 4 -->
+        <div class="bg-[#1A1A1E] flex flex-col justify-center p-6 items-center md:items-start hover:bg-[#FF4D00]/10 transition-colors group">
+            <span class="font-display text-3xl md:text-4xl font-bold text-[#F2F2F2] group-hover:text-[#FF4D00] transition-colors">24/7</span>
+            <span class="font-mono text-[10px] text-[#888890] uppercase mt-2 group-hover:text-white transition-colors">System Uptime</span>
         </div>
+
     </BentoItem>
 
     <!-- 4. Ticker (Full Width) -->
@@ -249,19 +262,21 @@ import BentoItem from '../components/BentoItem.astro';
         </BentoItem>
     </a>
 
-  </div>
+    </div>
 
-  <script>
-    function updateTime() {
-      const now = new Date();
-      const clock = document.getElementById('clock');
-      if (clock) {
-        clock.innerText = now.toISOString().split('T')[1].split('.')[0] + ' UTC';
-      }
-    }
-    setInterval(updateTime, 1000);
-    updateTime();
-  </script>
+    <script>
+        function updateTime() {
+        const now = new Date();
+        const clock = document.getElementById('clock');
+        if (clock) {
+            // Option A: 24-hour format with leading zeros (HH:MM:SS)
+            const timeString = now.toISOString().split('T')[1].split('.')[0];
+            clock.innerText = timeString;
+        }
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
 </Layout>
 
 <style>
